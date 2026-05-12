@@ -1,0 +1,14 @@
+{
+  "name": "chat-app-v2",
+  "version": "2.0.0",
+  "description": "Customizable real-time chat app with rooms, DMs, settings, and reactions",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App V2</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="joinView" class="join-view">
+      <div class="join-card">
+        <div class="logo-row">
+          <div class="logo">💬</div>
+          <div>
+            <h1>Chat App V2</h1>
+            <p>
+              Rooms, direct messages, reactions, replies, and custom themes.
+            </p>
+          </div>
+        </div>
+
+        <form id="joinForm" class="join-form">
+          <label for="joinName">Display name</label>
+          <input
+            id="joinName"
+            maxlength="24"
+            placeholder="Ex: Alice"
+            required
+          />
+
+          <label for="joinStatus">Status message</label>
+          <input id="joinStatus" maxlength="60" placeholder="Ex: Available" />
+
+          <label for="joinRoom">Starting room</label>
+          <input id="joinRoom" maxlength="24" value="general" required />
+
+          <label for="joinAccent">Accent color</label>
+          <input id="joinAccent" type="color" value="#38bdf8" />
+
+          <button type="submit" class="primary-btn">Join Chat</button>
+        </form>
+
+        <button id="openSettingsBeforeJoin" class="ghost-btn" type="button">
+          Customize first
+        </button>
+        <p id="connectionStatus" class="connection-status">Disconnected</p>
+      </div>
+    </section>
+
+    <section id="chatView" class="chat-view hidden">
+      <aside class="left-sidebar">
+        <div class="profile-card">
+          <div id="myAvatar" class="avatar">?</div>
+          <div class="profile-text">
+            <strong id="myName">User</strong>
+            <span id="myStatus">Available</span>
+          </div>
+        </div>
+
+        <button id="settingsBtn" class="sidebar-btn" type="button">
+          Settings
+        </button>
+        <button id="backToRoomBtn" class="sidebar-btn" type="button">
+          Current Room
+        </button>
+
+        <div class="sidebar-section">
+          <div class="section-title">Rooms</div>
+          <div id="roomsList" class="pill-list"></div>
+          <form id="roomForm" class="mini-form">
+            <input id="roomInput" maxlength="24" placeholder="new-room" />
+            <button type="submit">Join</button>
+          </form>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">Direct Messages</div>
+          <div id="dmList" class="pill-list empty-note">
+            Click a user to start a DM.
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-chat">
+        <header class="chat-header">
+          <div>
+            <h2 id="chatTitle">#general</h2>
+            <p id="chatSubtitle">Welcome to the room.</p>
+          </div>
+          <div class="header-actions">
+            <button id="copyInviteBtn" class="small-btn" type="button">
+              Copy Room
+            </button>
+            <button id="leaveBtn" class="small-btn danger" type="button">
+              Leave
+            </button>
+          </div>
+        </header>
+
+        <div id="messages" class="messages"></div>
+        <button id="newMessagesBtn" class="new-messages hidden" type="button">
+          New messages
+        </button>
+
+        <div id="typingIndicator" class="typing-indicator"></div>
+
+        <div id="replyPreview" class="reply-preview hidden">
+          <div>
+            <strong>Replying to <span id="replyName"></span></strong>
+            <p id="replyText"></p>
+          </div>
+          <button id="cancelReplyBtn" type="button">Cancel</button>
+        </div>
+
+        <form id="messageForm" class="composer">
+          <textarea
+            id="messageInput"
+            rows="1"
+            maxlength="700"
+            placeholder="Message..."
+          ></textarea>
+          <button type="submit" class="send-btn">Send</button>
+        </form>
+      </main>
+
+      <aside class="right-sidebar">
+        <div class="sidebar-section user-panel">
+          <div class="section-title">Online Users</div>
+          <div id="onlineUsers" class="user-list"></div>
+        </div>
+
+        <div class="sidebar-section tips-panel">
+          <div class="section-title">Social Features</div>
+          <ul>
+            <li>Click a user to start a DM.</li>
+            <li>Use Reply under a message.</li>
+            <li>React with 👍 ❤️ 😂 🔥 ✅.</li>
+            <li>Customize your theme in Settings.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <dialog id="settingsModal" class="settings-modal">
+      <form method="dialog" class="settings-card">
+        <div class="settings-header">
+          <div>
+            <h2>Settings</h2>
+            <p>Customize your profile and chat experience.</p>
+          </div>
+          <button id="closeSettingsBtn" class="icon-btn" type="button">
+            ×
+          </button>
+        </div>
+
+        <div class="settings-grid">
+          <label>
+            Display name
+            <input id="settingsName" maxlength="24" />
+          </label>
+
+          <label>
+            Status message
+            <input id="settingsStatus" maxlength="60" />
+          </label>
+
+          <label>
+            Theme
+            <select id="settingsTheme">
+              <option value="dark">Dark</option>
+              <option value="midnight">Midnight</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+
+          <label>
+            Accent color
+            <input id="settingsAccent" type="color" />
+          </label>
+
+          <label>
+            Message density
+            <select id="settingsDensity">
+              <option value="cozy">Cozy</option>
+              <option value="normal">Normal</option>
+              <option value="compact">Compact</option>
+            </select>
+          </label>
+
+          <label>
+            Font size
+            <select id="settingsFontSize">
+              <option value="small">Small</option>
+              <option value="normal">Normal</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="settingsSounds" type="checkbox" />
+            Sound notifications
+          </label>
+
+          <label class="checkbox-row">
+            <input id="settingsSystem" type="checkbox" />
+            Show system messages
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button id="saveSettingsBtn" class="primary-btn" type="button">
+            Save Settings
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
